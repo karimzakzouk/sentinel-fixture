@@ -24,9 +24,6 @@ func ApplyDiscount(subtotalCents int, couponCode string) int {
 		return subtotalCents
 	}
 	c := LookupCoupon(couponCode)
-	if c == nil {
-		return subtotalCents
-	}
 	discount := (subtotalCents * c.PercentOff) / 100
 	return subtotalCents - discount
 }
